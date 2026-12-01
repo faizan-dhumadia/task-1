@@ -89,6 +89,7 @@ export async function createLead(
       );
     }
 
+    console.error('Supabase createLead error:', insertError);
     throw new AppError(500, 'INTERNAL_ERROR', 'Failed to create lead.');
   }
 
@@ -105,6 +106,7 @@ export async function createLead(
       .single<LeadNoteRow>();
 
     if (noteError) {
+      console.error('Supabase createLead note error:', noteError);
       throw new AppError(500, 'INTERNAL_ERROR', 'Failed to save initial note.');
     }
 
